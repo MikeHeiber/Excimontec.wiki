@@ -8,14 +8,13 @@ Excitons are created randomly on donor or acceptor sites based on the specified 
 Generation does not include any interference effects that can cause generate rate gradients in real devices under illumination.
 For calculating exciton generation rate on donor sites,
 
-[[/images/mechanisms/R_exg-d.png|Exciton generation rate equation for donor sites.]]
+[[images/mechanisms/R_exg-d.png | height=22px | Exciton generation rate equation for donor sites.]]
 
 and on acceptor sites,
 
-[[/images/mechanisms/R_exg-d.png|Exciton generation rate equation for donor sites.]]
+[[/images/mechanisms/R_exg-a.png| height=22px | Exciton generation rate equation for acceptor sites.]]
 
-where, [[/images/mechanisms/G_d(a).png|G_d(a).]] is the exciton generation rate the donor (acceptor) material 
-and [[/images/mechanisms/V_d(a).png|V_d(a).]] is the total volume of the donor (acceptor) sites.
+where, [[/images/mechanisms/G_d(a).png | height = 22px | G_d(a)]] is the exciton generation rate of the donor (acceptor) material and [[/images/mechanisms/V_d(a).png | height=22px | V_d(a)]] is the total volume of the donor (acceptor) sites.
 
 ### Exciton Dissociation
 
