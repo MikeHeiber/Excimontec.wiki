@@ -7,7 +7,7 @@ In a system containing numerous excitons and polarons, there are number of diffe
 
 [[images/mechanisms/wait_time.png | height=46px | Event wait time equation.]],
 
-where X is a random number between 0 and 1 chosen from a uniform distribution and R is the rate of the particular event. 
+where [[/images/mechanisms/X.png | height = 16px | X]] is a random number between 0 and 1 chosen from a uniform distribution and [[/images/mechanisms/R.png | height = 16px | R]] is the rate of the particular event. 
 Each physical mechanism must have a rate equation that describes how the rate of the event changes due to the conditions in the system. 
 Some mechanisms may even have multiple physical models that are commonly used to describe the process.
 Below, the various exciton and polaron events that are implemented into Excimontec and their physical models are defined.
@@ -18,15 +18,11 @@ Below, the various exciton and polaron events that are implemented into Excimont
 
 Excitons are created randomly on donor or acceptor sites based on the generation rates specified in the parameter file.
 Currently, exciton generation does not include any interference effects that can cause generation rate gradients in real devices under illumination.
-For calculating exciton generation rate on donor sites,
+For calculating the exciton generation rate,
 
-[[images/mechanisms/R_exg-d.png | height=21px | Exciton generation rate equation for donor sites.]]
+[[images/mechanisms/R_exg.png | height=21px | Exciton generation rate equation.]]
 
-and on acceptor sites,
-
-[[/images/mechanisms/R_exg-a.png| height=21px | Exciton generation rate equation for acceptor sites.]]
-
-where, [[/images/mechanisms/G_d(a).png | height = 21px | G_d(a)]] is the exciton generation rate of the donor (acceptor) material and [[/images/mechanisms/V_d(a).png | height=21px | V_d(a)]] is the total volume of the donor (acceptor) sites.
+where, [[/images/mechanisms/G.png | height = 16px | G]] is the exciton generation rate of the donor (acceptor) material and [[/images/mechanisms/V.png | height=16px | V]] is the total volume of the donor (acceptor) sites.
 
 ### Exciton Hopping
 
@@ -58,17 +54,19 @@ Marcus Model:
 
 Excitons in organic semiconductors have a finite lifetime before the excited state relaxes to the ground state.
 Here, the exciton recombination rate is dictated by the exciton lifetime parameters specified in the parameter file.
-As a result, for donor excitons,
+As a result,
 
-[[images/mechanisms/R_exr-d.png | height=50px | Exciton recombination rate equation for donor sites.]],
+[[images/mechanisms/R_exr.png | height=50px | Exciton recombination rate equation.]],
 
-and for acceptor excitons,
+where  [[/images/mechanisms/tau_ex.png | height = 14px | tau_ex]] is the exciton lifetime of the donor (acceptor) material.
 
-[[images/mechanisms/R_exr-a.png | height=50px | Exciton recombination rate equation for acceptor sites.]],
+### Exciton Intersystem Crossing and Reverse Intersystem Crossing
 
-where  [[/images/mechanisms/tau_ex-d(a).png | height = 21px | tau_ex,d(a)]] is the exciton lifetime of donor (acceptor) material.
-
-### Exciton Intersystem Crossing
+Singlet excitons can be converted to triplet excitons through a process called intersystem crossing, and 
+triplet excitons can be converted to singlet excitons through reverse intersystem crossing.
+The intersystem crossing rate of a given material is dictated by a complex series of factors including spin-orbit coupling and vibrational state coupling [[6]](#references).
+Here, we ignore these details a simply define the intersystem crossing rates for donor sites 
+Typically the triplet exciton state has a significantly lower energy due to electron exchange interactions. [[6]](#references)
 
 ### Exciton-Exciton Annihilation
 
@@ -87,3 +85,5 @@ where  [[/images/mechanisms/tau_ex-d(a).png | height = 21px | tau_ex,d(a)]] is t
 4. Miller-Abrahams model reference
 
 5. Marcus model reference
+
+6. Köhler 2009 review reference
