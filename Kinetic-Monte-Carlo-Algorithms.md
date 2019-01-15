@@ -51,7 +51,7 @@ Next, the various exciton and polaron events that are implemented into Excimonte
 Return to [[Home]]
 
 Onward to [[Exciton Mechanisms]]
-``
+
 Onward to [[Polaron Mechanisms]]
 
 ## References
