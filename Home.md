@@ -4,7 +4,7 @@ If you have any questions, please file them as [Issues](https://github.com/MikeH
 
 Background:
 
-1. [[Kinetic Monte Carlo (KMC) Algorithms | KMC-Algorithms]]
+1. [[Kinetic Monte Carlo Algorithms]]
 
 2. [[Exciton Mechanisms]]
 
