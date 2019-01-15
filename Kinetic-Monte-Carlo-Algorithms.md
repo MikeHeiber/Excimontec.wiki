@@ -1,8 +1,11 @@
-## Kinetic Monte Carlo Algorithms
-
 At any given time, there are a number of different photo-physical mechanisms that can occur in an organic semiconductor device under operational conditions. 
-Here, each time the state of the system changes, we say that an event has occurred. 
-To simulate the dynamic evolution of the system, we use the formalism of the Gillespie first reaction method (FRM) [[1]](#references) to determine which event will occur next.
+Excitons and polarons can move, split, recombine, etc. 
+In a KMC simulation, each time the state of the system changes in any way, we say that an event has occurred. 
+The goal of a KMC simulation is to simulate the evolution of the system over time, one event at a time, to determine how system changes over time or to gather statistics about the steady state behavior.
+
+### First Reaction Method
+
+Here, the formalism of the Gillespie first reaction method (FRM) [[1]](#references) is implemented to determine which event will occur next.
 In a system containing numerous excitons and polarons, there are number of different possible events that can occur at any given time.
 To determine when each will occur, the wait time for each possible event is calculated,
 
@@ -13,6 +16,8 @@ With the wait time calculated for all possible events, the event with the shorte
 An extension of this method is the assumption that the majority of excitons and polarons are independent and that the calculated events can be put into a sorted schedule queue to be executed one by one as their scheduled time comes. 
 After each iteration, only a small number of newly disabled events must be removed from the queue and only a small number of newly enabled events must be calculated and added to the queue.
 As a result, all possible events do not need to be recalculated after each iteration.
+
+### BKL Algorithm
 
 One also does not need to store all possible events for each exciton or polaron since only one of them will be executed before calculating the next event for that exciton or polaron. 
 To efficiently determine the chosen event among many possibilities for a single exciton or polaron, the Bortz-Kalos-Lebowitz algorithm is used [[2]](#references).
@@ -27,6 +32,8 @@ One then generates a single random number, [[/images/mechanisms/X.png | height =
 
 The [[/images/mechanisms/n_th.png | height = 17px | nth]] event becomes the selected event, and the wait time for the event is calculated using [[/images/mechanisms/R_sum.png | height = 18px | R_sum]].
 With the BKL algorithm, the event queue remains relatively small since only one event is queued per exciton or polaron in the simulation.
+
+### Event Recalculation Options
 
 However, polarons specifically have long-range electrostatic interactions with each other, and their events are not truly completely independent.
 The motion of one or several polarons can modify the electrostatic potential landscape, which should have an impact on the next event of other nearby polarons.
