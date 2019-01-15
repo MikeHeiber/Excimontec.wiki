@@ -17,15 +17,15 @@ As a result, all possible events do not need to be recalculated after each itera
 One also does not need to store all possible events for each exciton or polaron since only one of them will be executed before calculating the next event for that exciton or polaron. 
 To efficiently determine the chosen event among many possibilities for a single exciton or polaron, the Bortz-Kalos-Lebowitz algorithm is used [[2]](#references).
 Instead of drawing a random number to calculate the wait time for each possible mechanism, the event can be chosen with only a single random number.
-One first calculates the rates for all possible (N) events, places them in an array, and adds them up,
+One first calculates the rates for all possible ([[/images/mechanisms/N.png | height = 15px | N]]) events, places them in an array, and adds them up,
 
 [[images/mechanisms/R_sum_equation.png | height=64px | Sum of all event rates.]],
 
-One then generates a single random number, [[/images/mechanisms/X.png | height = 15px | X]], and then finds the smallest event index (i = n) such that,
+One then generates a single random number, [[/images/mechanisms/X.png | height = 15px | X]], and then finds the smallest event index ([[/images/mechanisms/i=n.png | height = 15px | i=n]]) such that,
 
 [[images/mechanisms/R_sum_condition.png | height=64px | Condition for selecting the event.]],
 
-The nth event becomes the selected event, and the wait time for the event is calculated using [[/images/mechanisms/R_sum.png | height = 17px | R_sum]].
+The [[/images/mechanisms/n_th.png | height = 17px | nth]] event becomes the selected event, and the wait time for the event is calculated using [[/images/mechanisms/R_sum.png | height = 17px | R_sum]].
 
 However, polarons specifically have long range electrostatic interactions with each other and their events are not truly completely independent.
 The motion of one or several polarons can modify the electrostatic potential, which should have an impact on the next events of other nearby polarons.
