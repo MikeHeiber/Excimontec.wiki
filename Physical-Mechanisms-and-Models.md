@@ -1,14 +1,34 @@
-## Kinetic Monte Carlo Algorithm
+## Kinetic Monte Carlo Algorithms
 
 At any given time, there are a number of different photo-physical mechanisms that can occur in an organic semiconductor device under operational conditions. 
 Here, each time the state of the system changes, we say that an event has occurred. 
 To simulate the dynamic evolution of the system, we use the formalism of the Gillespie first reaction method (FRM) [[1]](#references) to determine which event will occur next.
-In a system containing numerous excitons and polarons, there are number of different possible events that can occur, and we calculate the wait time for each possible event,
+In a system containing numerous excitons and polarons, there are number of different possible events that can occur at any given time.
+To determine when each will occur, the wait time for each possible event is calculated,
 
 [[images/mechanisms/wait_time.png | height=46px | Event wait time equation.]],
 
 where [[/images/mechanisms/X.png | height = 16px | X]] is a random number between 0 and 1 chosen from a uniform distribution and [[/images/mechanisms/R.png | height = 16px | R]] is the rate of the particular event. 
-Each physical mechanism must have a rate equation that describes how the rate of the event changes due to the conditions in the system. 
+With the wait time calculated for all possible events, the event with the shortest wait time is executed.
+An extension of this method is the assumption that the majority of excitons and polarons are independent and that the calculated events can be put into a sorted schedule queue to be executed one by one as their scheduled time comes. 
+After each iteration, only a small number of newly disabled events must be removed from the queue and only a small number of newly enabled events must be calculated and added to the queue.
+As a result, all possible events do not need to be recalculated after each iteration.
+
+One also does not need to store all possible events for each exciton or polaron since only one of them will be executed before calculating the next event for that exciton or polaron. 
+To efficiently determine the chosen event among many possibilities for a single exciton or polaron, the Bortz-Kalos-Lebowitz algorithm is used [[2]](#references).
+Instead of drawing a random number to calculate the wait time for each possible mechanism, the event can be chosen with only a single random number.
+One first calculates the rates for all possible events and adds them up,
+
+However, polarons specifically have long range electrostatic interactions with each other and their events are not truly completely independent.
+The motion of one or several polarons can modify the electrostatic potential, which should have an impact on the next events of other nearby polarons.
+When using the first-reaction method, this impact is ignored to save compute time.
+If one wants to check the significance of this simplifying assumption, the full recalculation algorithm is also implemented and can be enabled in the parameter file.
+With the full recalculation method, all events for all excitons and polarons are recalculated after each iteration of the simulation, thereby ensuring that the next event takes into full consideration any changes to the system.
+
+As an alternative, a selective recalculation method is also implemented that allows users to selectively update the events of all objects near the previous event within a user defined cutoff radius [[3]](#references). 
+By choosing the optimal recalculation cutoff radius in the parameter file, users can ensure that there is minimal impact from the simplifying assumptions of the first-reaction method, while also saving considerable computational time relative to the full recalculation method.
+
+Regardless of the event queue updating algorithm used, each physical mechanism must have a rate equation that describes how the rate of the event changes due to the conditions in the system. 
 Some mechanisms may even have multiple physical models that are commonly used to describe the process.
 Below, the various exciton and polaron events that are implemented into Excimontec and their physical models are defined.
 
@@ -26,7 +46,7 @@ where, [[/images/mechanisms/G.png | height = 16px | G]] is the exciton generatio
 
 ### Exciton Hopping
 
-Transport of excitons from site to site can occur by two different mechanisms, Förster resonance energy transfer (FRET) [[2]](#references) or Dexter electron exchange [[3]](#references).
+Transport of excitons from site to site can occur by two different mechanisms, Förster resonance energy transfer (FRET) [[4]](#references) or Dexter electron exchange [[5]](#references).
 Under different conditions, one of the two mechanisms usually dominates, so both mechanisms do not need to be calculated for every iteration of the simulation.
 Singlet excitons are generated optically and can also readily emit a photon.
 Due to this property, singlet excitons can move from site to site by emitting and then absorbing a virtual photon, and this longer-range process typically dominates over the Dexter electron exchange mechanisms.
@@ -44,7 +64,7 @@ Dexter electron exchange:
 Exciton dissociation proceeds by a charge transfer mechanism. 
 For an exciton located on a donor site, an electron transfers from the donor site to an acceptor site. 
 For an exciton located on an acceptor site, a hole transfers from the acceptor site to a donor site.
-As a result, the mechanism is simulated used a charge transfer model. Excimontec implements two options for charge transfer models, the Miller-Abrahams model [[4]](#references) and the Marcus model [[5]](#references).
+As a result, the mechanism is simulated used a charge transfer model. Excimontec implements two options for charge transfer models, the Miller-Abrahams model [[6]](#references) and the Marcus model [[7]](#references).
 
 Miller-Abrahams Model:
 
@@ -64,9 +84,9 @@ where  [[/images/mechanisms/tau_ex.png | height = 14px | tau_ex]] is the exciton
 
 Singlet excitons can be converted to triplet excitons through a process called intersystem crossing, and 
 triplet excitons can be converted to singlet excitons through reverse intersystem crossing.
-The intersystem crossing rate of a given material is dictated by a complex series of factors including spin-orbit coupling and vibrational state coupling [[6]](#references).
+The intersystem crossing rate of a given material is dictated by a complex series of factors including spin-orbit coupling and vibrational state coupling [[8]](#references).
 Here, we ignore these details a simply define the intersystem crossing rates for donor sites 
-Typically the triplet exciton state has a significantly lower energy due to electron exchange interactions. [[6]](#references)
+Typically the triplet exciton state has a significantly lower energy due to electron exchange interactions. [[8]](#references)
 
 ### Exciton-Exciton Annihilation
 
@@ -76,14 +96,18 @@ Typically the triplet exciton state has a significantly lower energy due to elec
 
 ## References
 
-1. D. T. Gillespie, [J. Comput. Phys.](http://dx.doi.org/10.1016/0021-9991(76)90041-3) **22**, 403 (1976).
+1. D. T. Gillespie, [J. Comput. Phys.](https://doi.org/10.1016/0021-9991(76)90041-3) **22**, 403 (1976).
 
-2. FRET mechanism reference
+2. A. B. Bortz, M. H. Kalos, and J. L. Lebowitz, [J. Comput. Phys.](https://doi.org/10.1016/0021-9991(75)90060-1) **17**, 10 (1975).
 
-3. Dexter mechanism reference
+3. M. C. Heiber and A. Dhinojwala, [J. Chem. Phys.](https://doi.org/10.1063/1.4731698) **137**, 014903 (2012).
 
-4. Miller-Abrahams model reference
+4. T. Förster, [Ann. Phys.](https://doi.org/10.1002/andp.19484370105) **437**, 55 (1948).
 
-5. Marcus model reference
+5. D. L. Dexter, [J. Chem. Phys.](https://doi.org/10.1063/1.1699044) **21**, 836 (1953).
 
-6. Köhler 2009 review reference
+6. A. Miller and E. Abrahams, [Phys. Rev.](https://doi.org/10.1103/PhysRev.120.745) **120**, 745 (1960).
+
+7. R. A. Marcus, [J. Chem. Phys.](https://doi.org/10.1063/1.1742723) **24**, 966 (1956).
+
+8. A. Köhler and H. Bässler, [Mat. Sci. Eng. R](https://doi.org/10.1016/j.mser.2009.09.001) **66**, 71 (2009).
