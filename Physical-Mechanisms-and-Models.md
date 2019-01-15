@@ -72,7 +72,7 @@ where [[/images/mechanisms/R_0,s.png | height = 21px | R_0,s]] is the singlet ho
 
 [[/images/mechanisms/deltaE_fret.png | height = 24px | deltaE_fret]],
 
-where [[/images/mechanisms/E_s.png | height = 22px | E_s]] is the energy of the singlet state for a given site.
+where [[/images/mechanisms/E_s.png | height = 20px | E_s]] is the energy of the singlet state for a given site.
 And finally, the Boltzmann activation function,
 
 [[/images/mechanisms/f_B.png | height = 60px | f_B]],
@@ -87,7 +87,7 @@ where [[/images/mechanisms/R_0,t.png | height = 21px | R_0,t]] is the triplet ho
 
 [[/images/mechanisms/deltaE_dex.png | height = 24px | deltaE_dex]],
 
-where [[/images/mechanisms/E_t.png | height = 22px | E_t]] is the energy of the triplet state for a given site.
+where [[/images/mechanisms/E_t.png | height = 19px | E_t]] is the energy of the triplet state for a given site.
 
 ### Exciton Dissociation
 
