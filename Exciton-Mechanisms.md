@@ -1,6 +1,4 @@
-## Exciton Mechanisms
-
-### Exciton Generation
+## Exciton Generation
 
 Excitons are created randomly on donor or acceptor sites based on the generation rates specified in the parameter file.
 Currently, exciton generation does not include any interference effects that can cause generation rate gradients in real devices under illumination.
@@ -10,7 +8,7 @@ For calculating the exciton generation rate,
 
 where, [[/images/mechanisms/G.png | height = 15px | G]] is the exciton generation rate of the material and [[/images/mechanisms/V.png | height=15px | V]] is the total volume of the material in the lattice.
 
-### Exciton Hopping
+## Exciton Hopping
 
 Transport of excitons from site to site can occur by two different mechanisms, Förster resonance energy transfer (FRET) [[1]](#references) or Dexter electron exchange [[2]](#references).
 Under different conditions, one of the two mechanisms usually dominates, so both mechanisms do not need to be calculated for every iteration of the simulation.
@@ -21,7 +19,7 @@ As a result, the energy transfer mechanism is negligible and the shorter-range D
 With Dexter electron exchange, electrons on neighboring sites are exchanged via a charge transfer mechanism.
 With the excited electron moving to the neighboring site, the exciton effectively moves.
 
-**Förster Resonance Energy Transfer (FRET):**
+### Förster Resonance Energy Transfer (FRET)
 
 [[images/mechanisms/R_fret.png | height=62px | Exciton FRET hopping rate equation.]],
 
@@ -36,7 +34,7 @@ And finally, the Boltzmann activation function,
 
 where [[/images/mechanisms/k_b.png | height = 18px | k_B]] is the Boltzmann constant and [[/images/mechanisms/T.png | height = 15px | T]] is the temperature.
 
-**Dexter electron exchange:**
+### Dexter Electron Exchange
 
 [[images/mechanisms/R_dex.png | height=25px | Exciton Dexter hopping rate equation.]],
 
@@ -46,7 +44,7 @@ where [[/images/mechanisms/R_0,t.png | height = 21px | R_0,t]] is the triplet ho
 
 where [[/images/mechanisms/E_t.png | height = 19px | E_t]] is the energy of the triplet state for a given site.
 
-### Exciton Dissociation
+## Exciton Dissociation
 
 Exciton dissociation at a donor-acceptor interface proceeds by a charge transfer mechanism. 
 For an exciton located on a donor site, an electron transfers from the donor site to an acceptor site. 
@@ -54,13 +52,11 @@ For an exciton located on an acceptor site, a hole transfers from the acceptor s
 As a result, the mechanism is simulated used a charge transfer model. 
 Excimontec implements two options for charge transfer models, the Miller-Abrahams phonon-assisted tunneling model [[3]](#references) and a simplified Marcus model [[4]](#references) that implements a polaronic mechanism.
 
-Miller-Abrahams Model:
+### Miller-Abrahams Model
 
+### Simplified Marcus Model
 
-
-Simplified Marcus Model:
-
-### Exciton Recombination
+## Exciton Recombination
 
 Excitons in organic semiconductors have a finite lifetime before the excited state relaxes to the ground state.
 Here, the exciton recombination rate is dictated by the exciton lifetime parameters specified in the parameter file.
@@ -70,7 +66,7 @@ As a result,
 
 where  [[/images/mechanisms/tau_ex.png | height = 14px | tau_ex]] is the exciton lifetime of the material.
 
-### Exciton Intersystem Crossing and Reverse Intersystem Crossing
+## Exciton Intersystem Crossing and Reverse Intersystem Crossing
 
 Singlet excitons can be converted to triplet excitons through a process called intersystem crossing, and 
 triplet excitons can be converted to singlet excitons through reverse intersystem crossing.
@@ -84,9 +80,9 @@ Reverse intersystem crossing can then be thermally activated and the rate can be
 
 [[images/mechanisms/R_risc.png | height=52px | Triplet exciton reverse intersystem crossing rate.]]
 
-### Exciton-Exciton Annihilation
+## Exciton-Exciton Annihilation
 
-### Exciton-Polaron Annihilation
+## Exciton-Polaron Annihilation
 
 ## References
 
