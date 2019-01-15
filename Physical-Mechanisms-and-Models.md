@@ -19,19 +19,20 @@ To efficiently determine the chosen event among many possibilities for a single 
 Instead of drawing a random number to calculate the wait time for each possible mechanism, the event can be chosen with only a single random number.
 One first calculates the rates for all possible ([[/images/mechanisms/N.png | height = 15px | N]]) events, places them in an array, and adds them up,
 
-[[images/mechanisms/R_sum_equation.png | height=64px | Sum of all event rates.]],
+[[images/mechanisms/R_sum_equation.png | height=66px | Sum of all event rates.]],
 
-One then generates a single random number, [[/images/mechanisms/X.png | height = 15px | X]], and then finds the smallest event index ([[/images/mechanisms/i=n.png | height = 15px | i=n]]) such that,
+One then generates a single random number, [[/images/mechanisms/X.png | height = 15px | X]], and then finds the smallest event index ([[/images/mechanisms/i=n.png | height = 13px | i=n]]) such that,
 
-[[images/mechanisms/R_sum_condition.png | height=64px | Condition for selecting the event.]],
+[[images/mechanisms/R_sum_condition.png | height=62px | Condition for selecting the event.]],
 
-The [[/images/mechanisms/n_th.png | height = 17px | nth]] event becomes the selected event, and the wait time for the event is calculated using [[/images/mechanisms/R_sum.png | height = 17px | R_sum]].
+The [[/images/mechanisms/n_th.png | height = 17px | nth]] event becomes the selected event, and the wait time for the event is calculated using [[/images/mechanisms/R_sum.png | height = 18px | R_sum]].
+With the BKL algorithm, the event queue remains relatively small since only one event is queued per exciton or polaron in the simulation.
 
-However, polarons specifically have long range electrostatic interactions with each other and their events are not truly completely independent.
-The motion of one or several polarons can modify the electrostatic potential, which should have an impact on the next events of other nearby polarons.
-When using the first-reaction method, this impact is ignored to save compute time.
+However, polarons specifically have long-range electrostatic interactions with each other, and their events are not truly completely independent.
+The motion of one or several polarons can modify the electrostatic potential landscape, which should have an impact on the next event of other nearby polarons.
+When using the first-reaction method, this impact is ignored to save computing time.
 If one wants to check the significance of this simplifying assumption, the full recalculation algorithm is also implemented and can be enabled in the parameter file.
-With the full recalculation method, all events for all excitons and polarons are recalculated after each iteration of the simulation, thereby ensuring that the next event takes into full consideration any changes to the system.
+With the full recalculation method, all events for all excitons and polarons are recalculated after each iteration of the simulation, thereby ensuring that the next event takes into full consideration all changes to the system.
 
 As an alternative, a selective recalculation method is also implemented that allows users to selectively update the events of all objects near the previous event within a user defined cutoff radius [[3]](#references). 
 By choosing the optimal recalculation cutoff radius in the parameter file, users can ensure that there is minimal impact from the simplifying assumptions of the first-reaction method, while also saving considerable computational time relative to the full recalculation method.
@@ -48,9 +49,9 @@ Excitons are created randomly on donor or acceptor sites based on the generation
 Currently, exciton generation does not include any interference effects that can cause generation rate gradients in real devices under illumination.
 For calculating the exciton generation rate,
 
-[[images/mechanisms/R_exg.png | height=21px | Exciton generation rate equation.]]
+[[images/mechanisms/R_exg.png | height=24px | Exciton generation rate equation.]]
 
-where, [[/images/mechanisms/G.png | height = 15px | G]] is the exciton generation rate of the donor (acceptor) material and [[/images/mechanisms/V.png | height=15px | V]] is the total volume of the donor (acceptor) sites.
+where, [[/images/mechanisms/G.png | height = 15px | G]] is the exciton generation rate of the material and [[/images/mechanisms/V.png | height=15px | V]] is the total volume of the material in the lattice.
 
 ### Exciton Hopping
 
@@ -63,20 +64,44 @@ As a result, the energy transfer mechanism is negligible and the shorter-range D
 With Dexter electron exchange, electrons on neighboring sites are exchanged via a charge transfer mechanism.
 With the excited electron moving to the neighboring site, the exciton effectively moves.
 
-Förster Resonance Energy Transfer (FRET):
+**Förster Resonance Energy Transfer (FRET):**
 
-Dexter electron exchange:
+[[images/mechanisms/R_fret.png | height=62px | Exciton FRET hopping rate equation.]],
+
+where [[/images/mechanisms/R_0,s.png | height = 21px | R_0,s]] is the singlet hopping rate prefactor, [[/images/mechanisms/d_ij.png | height = 21px | d_ij]] is the distance between site i and site j.
+
+[[/images/mechanisms/deltaE_fret.png | height = 24px | deltaE_fret]],
+
+where [[/images/mechanisms/E_s.png | height = 22px | E_s]] is the energy of the singlet state for a given site.
+And finally, the Boltzmann activation function,
+
+[[/images/mechanisms/f_B.png | height = 60px | f_B]],
+
+where [[/images/mechanisms/k_b.png | height = 18px | k_B]] is the Boltzmann constant and [[/images/mechanisms/T.png | height = 15px | T]] is the temperature.
+
+**Dexter electron exchange:**
+
+[[images/mechanisms/R_dex.png | height=25px | Exciton Dexter hopping rate equation.]],
+
+where [[/images/mechanisms/R_0,t.png | height = 21px | R_0,t]] is the triplet hopping rate prefactor and [[/images/mechanisms/gamma_ex.png | height = 21px | gamma_t]] is the triplet localization parameter.
+
+[[/images/mechanisms/deltaE_dex.png | height = 24px | deltaE_dex]],
+
+where [[/images/mechanisms/E_t.png | height = 22px | E_t]] is the energy of the triplet state for a given site.
 
 ### Exciton Dissociation
 
-Exciton dissociation proceeds by a charge transfer mechanism. 
+Exciton dissociation at a donor-acceptor interface proceeds by a charge transfer mechanism. 
 For an exciton located on a donor site, an electron transfers from the donor site to an acceptor site. 
 For an exciton located on an acceptor site, a hole transfers from the acceptor site to a donor site.
-As a result, the mechanism is simulated used a charge transfer model. Excimontec implements two options for charge transfer models, the Miller-Abrahams model [[6]](#references) and the Marcus model [[7]](#references).
+As a result, the mechanism is simulated used a charge transfer model. 
+Excimontec implements two options for charge transfer models, the Miller-Abrahams phonon-assisted tunneling model [[6]](#references) and a simplified Marcus model [[7]](#references) that implements a polaronic mechanism.
 
 Miller-Abrahams Model:
 
-Marcus Model:
+
+
+Simplified Marcus Model:
 
 ### Exciton Recombination
 
@@ -86,15 +111,21 @@ As a result,
 
 [[images/mechanisms/R_exr.png | height=50px | Exciton recombination rate equation.]],
 
-where  [[/images/mechanisms/tau_ex.png | height = 14px | tau_ex]] is the exciton lifetime of the donor (acceptor) material.
+where  [[/images/mechanisms/tau_ex.png | height = 14px | tau_ex]] is the exciton lifetime of the material.
 
 ### Exciton Intersystem Crossing and Reverse Intersystem Crossing
 
 Singlet excitons can be converted to triplet excitons through a process called intersystem crossing, and 
 triplet excitons can be converted to singlet excitons through reverse intersystem crossing.
 The intersystem crossing rate of a given material is dictated by a complex series of factors including spin-orbit coupling and vibrational state coupling [[8]](#references).
-Here, we ignore these details a simply define the intersystem crossing rates for donor sites 
-Typically the triplet exciton state has a significantly lower energy due to electron exchange interactions. [[8]](#references)
+Here, we ignore these details a simply define the intersystem crossing rate ([[images/mechanisms/R_isc.png | height=16px | Singlet exciton intersystem crossing rate.]]) for the material in the parameter file.
+
+Typically, the triplet exciton state has a significantly lower energy due to electron exchange interactions. [[8]](#references)
+This energy difference is often called the singlet-triplet splitting energy ([[images/mechanisms/deltaE_st.png | height=16px | Singlet-triplet splitting energy.]]) and is specified in the parameter file.
+As a result of this energy difference, there is a barrier for the reverse intersystem crossing mechanism.
+Reverse intersystem crossing can then be thermally activated and the rate can be calculated,
+
+[[images/mechanisms/R_risc.png | height=52px | Triplet exciton reverse intersystem crossing rate.]]
 
 ### Exciton-Exciton Annihilation
 
