@@ -48,6 +48,12 @@ Regardless of the event queue updating algorithm used, each physical mechanism m
 Some mechanisms may even have multiple physical models that are commonly used to describe the process.
 Next, the various exciton and polaron events that are implemented into Excimontec and their physical models are defined.
 
+Return to [[Home]]
+
+Onward to [[Exciton Mechanisms]]
+``
+Onward to [[Polaron Mechanisms]]
+
 ## References
 
 1. D. T. Gillespie, [J. Comput. Phys.](https://doi.org/10.1016/0021-9991(76)90041-3) **22**, 403 (1976).
