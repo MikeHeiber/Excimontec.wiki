@@ -27,7 +27,12 @@ where [[/images/mechanisms/R_0,s.png | height = 21px | R_0,s]] is the singlet ho
 
 [[/images/mechanisms/deltaE_fret.png | height = 22px | deltaE_fret]],
 
-where [[/images/mechanisms/E_s.png | height = 19px | E_s]] is the energy of the singlet state for a given site.
+where [[/images/mechanisms/E_s.png | height = 19px | E_s]] is the energy of the singlet state for a given site, and 
+
+[[/images/mechanisms/E_s_equation.png | height = 19px | Singlet exciton energy equation.]],
+
+where [[/images/mechanisms/E_homo.png | height = 19px | E_HOMO]] is the highest occupied molecular orbital, [[/images/mechanisms/E_lumo.png | height = 19px | E_LUMO]] is the lowest unoccupied molecular orbital, and [[/images/mechanisms/E_b.png | height = 19px | E_B]] is the exciton binding energy.
+
 And finally, the Boltzmann activation function,
 
 [[/images/mechanisms/f_B.png | height = 65px | f_B]],
@@ -42,7 +47,9 @@ where [[/images/mechanisms/R_0,t.png | height = 21px | R_0,t]] is the triplet ho
 
 [[/images/mechanisms/deltaE_dex.png | height = 23px | deltaE_dex]],
 
-where [[/images/mechanisms/E_t.png | height = 19px | E_t]] is the energy of the triplet state for a given site.
+where [[/images/mechanisms/E_t.png | height = 19px | E_t]] is the energy of the triplet state for a given site, and 
+
+[[/images/mechanisms/E_t_equation.png | height = 19px | Triplet exciton energy equation.]].
 
 ## Exciton Dissociation
 
