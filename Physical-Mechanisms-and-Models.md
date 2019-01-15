@@ -83,7 +83,7 @@ where [[/images/mechanisms/k_b.png | height = 18px | k_B]] is the Boltzmann cons
 
 [[images/mechanisms/R_dex.png | height=25px | Exciton Dexter hopping rate equation.]],
 
-where [[/images/mechanisms/R_0,t.png | height = 21px | R_0,t]] is the triplet hopping rate prefactor and [[/images/mechanisms/gamma_ex.png | height = 21px | gamma_t]] is the triplet localization parameter.
+where [[/images/mechanisms/R_0,t.png | height = 21px | R_0,t]] is the triplet hopping rate prefactor and [[/images/mechanisms/gamma_t.png | height = 16px | gamma_t]] is the triplet localization parameter.
 
 [[/images/mechanisms/deltaE_dex.png | height = 24px | deltaE_dex]],
 
