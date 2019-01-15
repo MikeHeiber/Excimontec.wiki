@@ -4,7 +4,7 @@ Excitons are created randomly on donor or acceptor sites based on the generation
 Currently, exciton generation does not include any interference effects that can cause generation rate gradients in real devices under illumination.
 For calculating the exciton generation rate,
 
-[[images/mechanisms/R_exg.png | height=24px | Exciton generation rate equation.]]
+[[images/mechanisms/R_exg.png | height=22px | Exciton generation rate equation.]]
 
 where, [[/images/mechanisms/G.png | height = 15px | G]] is the exciton generation rate of the material and [[/images/mechanisms/V.png | height=15px | V]] is the total volume of the material in the lattice.
 
@@ -21,26 +21,26 @@ With the excited electron moving to the neighboring site, the exciton effectivel
 
 ### Förster Resonance Energy Transfer (FRET)
 
-[[images/mechanisms/R_fret.png | height=62px | Exciton FRET hopping rate equation.]],
+[[images/mechanisms/R_fret.png | height=58px | Exciton FRET hopping rate equation.]],
 
 where [[/images/mechanisms/R_0,s.png | height = 21px | R_0,s]] is the singlet hopping rate prefactor, [[/images/mechanisms/d_ij.png | height = 21px | d_ij]] is the distance between site i and site j.
 
-[[/images/mechanisms/deltaE_fret.png | height = 24px | deltaE_fret]],
+[[/images/mechanisms/deltaE_fret.png | height = 22px | deltaE_fret]],
 
-where [[/images/mechanisms/E_s.png | height = 20px | E_s]] is the energy of the singlet state for a given site.
+where [[/images/mechanisms/E_s.png | height = 19px | E_s]] is the energy of the singlet state for a given site.
 And finally, the Boltzmann activation function,
 
-[[/images/mechanisms/f_B.png | height = 60px | f_B]],
+[[/images/mechanisms/f_B.png | height = 65px | f_B]],
 
 where [[/images/mechanisms/k_b.png | height = 18px | k_B]] is the Boltzmann constant and [[/images/mechanisms/T.png | height = 15px | T]] is the temperature.
 
 ### Dexter Electron Exchange
 
-[[images/mechanisms/R_dex.png | height=25px | Exciton Dexter hopping rate equation.]],
+[[images/mechanisms/R_dex.png | height=23px | Exciton Dexter hopping rate equation.]],
 
 where [[/images/mechanisms/R_0,t.png | height = 21px | R_0,t]] is the triplet hopping rate prefactor and [[/images/mechanisms/gamma_t.png | height = 16px | gamma_t]] is the triplet localization parameter.
 
-[[/images/mechanisms/deltaE_dex.png | height = 24px | deltaE_dex]],
+[[/images/mechanisms/deltaE_dex.png | height = 23px | deltaE_dex]],
 
 where [[/images/mechanisms/E_t.png | height = 19px | E_t]] is the energy of the triplet state for a given site.
 
@@ -62,7 +62,7 @@ Excitons in organic semiconductors have a finite lifetime before the excited sta
 Here, the exciton recombination rate is dictated by the exciton lifetime parameters specified in the parameter file.
 As a result,
 
-[[images/mechanisms/R_exr.png | height=50px | Exciton recombination rate equation.]],
+[[images/mechanisms/R_exr.png | height=52px | Exciton recombination rate equation.]],
 
 where  [[/images/mechanisms/tau_ex.png | height = 14px | tau_ex]] is the exciton lifetime of the material.
 
@@ -78,7 +78,7 @@ This energy difference is often called the singlet-triplet splitting energy ([[i
 As a result of this energy difference, there is a barrier for the reverse intersystem crossing mechanism.
 Reverse intersystem crossing can then be thermally activated and the rate can be calculated,
 
-[[images/mechanisms/R_risc.png | height=52px | Triplet exciton reverse intersystem crossing rate.]]
+[[images/mechanisms/R_risc.png | height=55px | Triplet exciton reverse intersystem crossing rate.]]
 
 ## Exciton-Exciton Annihilation
 
