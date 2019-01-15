@@ -8,7 +8,7 @@ To determine when each will occur, the wait time for each possible event is calc
 
 [[images/mechanisms/wait_time.png | height=46px | Event wait time equation.]],
 
-where [[/images/mechanisms/X.png | height = 16px | X]] is a random number between 0 and 1 chosen from a uniform distribution and [[/images/mechanisms/R.png | height = 16px | R]] is the rate of the particular event. 
+where [[/images/mechanisms/X.png | height = 15px | X]] is a random number between 0 and 1 chosen from a uniform distribution and [[/images/mechanisms/R.png | height = 15px | R]] is the rate of the particular event. 
 With the wait time calculated for all possible events, the event with the shortest wait time is executed.
 An extension of this method is the assumption that the majority of excitons and polarons are independent and that the calculated events can be put into a sorted schedule queue to be executed one by one as their scheduled time comes. 
 After each iteration, only a small number of newly disabled events must be removed from the queue and only a small number of newly enabled events must be calculated and added to the queue.
@@ -17,7 +17,15 @@ As a result, all possible events do not need to be recalculated after each itera
 One also does not need to store all possible events for each exciton or polaron since only one of them will be executed before calculating the next event for that exciton or polaron. 
 To efficiently determine the chosen event among many possibilities for a single exciton or polaron, the Bortz-Kalos-Lebowitz algorithm is used [[2]](#references).
 Instead of drawing a random number to calculate the wait time for each possible mechanism, the event can be chosen with only a single random number.
-One first calculates the rates for all possible events and adds them up,
+One first calculates the rates for all possible (N) events, places them in an array, and adds them up,
+
+[[images/mechanisms/R_sum_equation.png | height=64px | Sum of all event rates.]],
+
+One then generates a single random number, [[/images/mechanisms/X.png | height = 15px | X]], and then finds the smallest event index (i = n) such that,
+
+[[images/mechanisms/R_sum_condition.png | height=64px | Condition for selecting the event.]],
+
+The nth event becomes the selected event, and the wait time for the event is calculated using [[/images/mechanisms/R_sum.png | height = 17px | R_sum]].
 
 However, polarons specifically have long range electrostatic interactions with each other and their events are not truly completely independent.
 The motion of one or several polarons can modify the electrostatic potential, which should have an impact on the next events of other nearby polarons.
@@ -42,7 +50,7 @@ For calculating the exciton generation rate,
 
 [[images/mechanisms/R_exg.png | height=21px | Exciton generation rate equation.]]
 
-where, [[/images/mechanisms/G.png | height = 16px | G]] is the exciton generation rate of the donor (acceptor) material and [[/images/mechanisms/V.png | height=16px | V]] is the total volume of the donor (acceptor) sites.
+where, [[/images/mechanisms/G.png | height = 15px | G]] is the exciton generation rate of the donor (acceptor) material and [[/images/mechanisms/V.png | height=15px | V]] is the total volume of the donor (acceptor) sites.
 
 ### Exciton Hopping
 
