@@ -65,6 +65,32 @@ Excimontec implements two options for charge transfer models, the Miller-Abraham
 
 ### Miller-Abrahams Model
 
+The rate of singlet exciton dissociation using a Miller-Abrahams-based model is defined,
+
+[[images/mechanisms/R_exd_ma_s.png | height=23px | Miller-Abrahams singlet exciton dissociation rate equation]],
+
+where [[images/mechanisms/R_0,exd.png | height=20px | R_0,exd]] is the exciton dissociation rate prefactor, [[images/mechanisms/gamma_s.png | height=16px | gamma_s]] is the singlet localization parameter. In addition,
+
+[[images/mechanisms/deltaE_exd,s.png | height=23px | Singlet exciton dissociation energy change]],
+
+where [[images/mechanisms/E_ct.png | height=20px | E_CT]] is the energy of the charge-transfer state that would form between site i and site j.
+Assuming site i is a donor site and site j is an acceptor site,
+
+[[images/mechanisms/E_ct_equation.png | height=20px | charge-transfer state energy equation]],
+
+where 
+
+[[images/mechanisms/E_c.png | height=45px | E_c for d_ij]],
+
+E_C,h,i is the electrostatic potential of a hole on site i, and E_C,e,j is the electrostatic potential of an electron on site j.
+For triplet exciton dissociation,
+
+[[images/mechanisms/R_exd_ma_t.png | height=23px | Miller-Abrahams triplet exciton dissociation rate equation]],
+
+where 
+
+[[images/mechanisms/deltaE_exd,t.png | height=23px | Triplet exciton dissociation energy change]].
+
 ### Simplified Marcus Model
 
 ## Exciton Recombination
