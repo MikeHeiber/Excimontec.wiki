@@ -72,20 +72,31 @@ and for triplet excitons,
 
 [[images/mechanisms/deltaE_exd,t.png | height=23px | Triplet exciton dissociation energy change]].
 
-In both cases, [[images/mechanisms/E_ct.png | height=20px | E_CT]] is the energy of the CT state between site i and site j.
-Assuming site i is a donor site and site j is an acceptor site,
+In both cases, [[images/mechanisms/E_ct.png | height=20px | E_CT]] is the energy of the CT state between site i and site j, defined
 
-[[images/mechanisms/E_ct_equation.png | height=23px | charge-transfer state energy equation]],
+[[images/mechanisms/E_ct_equation.png | height=22px | charge-transfer state energy equation]],
 
-where [[images/mechanisms/E_c.png | height=18px | E_c for d_ij]] is the electrostatic binding energy of the CT state. [[images/mechanisms/E_c,h,i.png | height=20px | E_C,h,i]] is the electrostatic potential of a hole on site i, [[images/mechanisms/E_c,e,j.png | height=20px | E_C,e,j]] is the electrostatic potential of an electron on site j, [[images/mechanisms/e.png | height=10px | e]] is the elementary charge constant, [[images/mechanisms/d_ij_vec.png | height=20px | d_ij vector]] is the charge-transfer state dipole displacement vector, and [[images/mechanisms/F_vec.png | height=15px | F vector]] is the electric field vector. Under the default settings, the CT state electrostatic binding energy is calculated,
+where [[images/mechanisms/E_b,ct.png | height=18px | E_b,ct]] is the electrostatic binding energy of the CT state. [[images/mechanisms/E_c.png | height=20px | E_C]] is the electrostatic potential of a polaron interacting with other polarons in the system, [[images/mechanisms/e.png | height=10px | e]] is the elementary charge constant, [[images/mechanisms/d_ij_vec.png | height=20px | d_ij vector]] is the charge-transfer state dipole displacement vector, and [[images/mechanisms/F_vec.png | height=15px | F vector]] is the electric field vector. 
+Under the default settings, the CT state electrostatic binding energy is defined,
 
-[[images/mechanisms/E_c_equation.png | height=52px | E_c for d_ij]],
+[[images/mechanisms/E_b,ct_equation.png | height=52px | E_B,CT for d_ij]],
 
-where [[images/mechanisms/epsilon.png | height=10px | epsilon]] is the relative dielectric constant of the material and [[images/mechanisms/epsilon_0.png | height=14px | epsilon_0]] is the vacuum permittivity constant. However, one can also enable the Gaussian polaron delocalization model [[5]](#references) to reduce the CT state binding energy. With this model enabled, 
+where [[images/mechanisms/epsilon.png | height=10px | epsilon]] is the relative dielectric constant of the material and [[images/mechanisms/epsilon_0.png | height=14px | epsilon_0]] is the vacuum permittivity constant. 
+In addition, the polaron electrostatic potential function is defined,
 
-[[images/mechanisms/E_c,d.png | height=61px | E_c for d_ij]],
+[[images/mechanisms/E_c_equation.png | height=52px | E_C]],
+
+and sums up the interactions between the newly placed polaron on site k having charge ([[images/mechanisms/q_k.png | height=10px | q_k]]) with all other polarons in the simulation where the distance between site k and site l ([[images/mechanisms/d_ik.png | height=10px | d_ik]]) is less than the Coulomb cutoff radius ([[images/mechanisms/r_c,cut.png | height=10px | r_c,cut]]).
+
+However, one can also enable the Gaussian polaron delocalization model [[5]](#references) to reduce the CT state binding energy. 
+With this model enabled, 
+
+[[images/mechanisms/E_b,ct,d_equation.png | height=61px | E_B,CT,d for d_ij]],
 
 where [[images/mechanisms/sigma_p.png | height=14px | sigma_p]] is the polaron delocalization length.
+The Gaussian polaron delocalization model also modifies the polaron electrostatic potential function, so that
+
+[[images/mechanisms/E_c,d_equation.png | height=63px | E_C,d]],
 
 ### Miller-Abrahams Model
 
