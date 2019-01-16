@@ -51,7 +51,7 @@ where [[/images/mechanisms/R_0,t.png | height = 21px | R_0,t]] is the triplet ho
 
 where [[/images/mechanisms/E_t.png | height = 19px | E_t]] is the energy of the triplet state for a given site, and 
 
-[[/images/mechanisms/E_t_equation.png | height = 19px | Triplet exciton energy equation]],
+[[/images/mechanisms/E_t_equation.png | height = 20px | Triplet exciton energy equation]],
 
 where [[images/mechanisms/deltaE_st.png | height=16px | delta E_st]] is the singlet-triplet splitting energy.
 
@@ -76,13 +76,13 @@ where [[images/mechanisms/R_0,exd.png | height=20px | R_0,exd]] is the exciton d
 where [[images/mechanisms/E_ct.png | height=20px | E_CT]] is the energy of the charge-transfer state that would form between site i and site j.
 Assuming site i is a donor site and site j is an acceptor site,
 
-[[images/mechanisms/E_ct_equation.png | height=20px | charge-transfer state energy equation]],
+[[images/mechanisms/E_ct_equation.png | height=23px | charge-transfer state energy equation]],
 
 where 
 
-[[images/mechanisms/E_c.png | height=45px | E_c for d_ij]],
+[[images/mechanisms/E_c.png | height=50px | E_c for d_ij]],
 
-E_C,h,i is the electrostatic potential of a hole on site i, and E_C,e,j is the electrostatic potential of an electron on site j.
+[[images/mechanisms/E_c,h,i.png | height=20px | E_C,h,i]] is the electrostatic potential of a hole on site i, [[images/mechanisms/E_c,e,j.png | height=20px | E_C,e,j]] is the electrostatic potential of an electron on site j, [[images/mechanisms/e.png | height=10px | e]] is the elementary charge constant, [[images/mechanisms/d_ij_vec.png | height=20px | d_ij vector]] is the charge-transfer state dipole displacement vector, and [[images/mechanisms/F_vec.png | height=15px | F vector]] is the electric field vector.
 For triplet exciton dissociation,
 
 [[images/mechanisms/R_exd_ma_t.png | height=23px | Miller-Abrahams triplet exciton dissociation rate equation]],
