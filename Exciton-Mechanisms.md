@@ -57,11 +57,35 @@ where [[images/mechanisms/deltaE_st.png | height=16px | delta E_st]] is the sing
 
 ## Exciton Dissociation
 
-Exciton dissociation at a donor-acceptor interface proceeds by a charge transfer mechanism. 
+Exciton dissociation is essentially a transition from an exciton state to a charge-transfer (CT) state that spans the donor-acceptor interface. 
+The event proceeds by a charge transfer mechanism. 
 For an exciton located on a donor site, an electron transfers from the donor site to an acceptor site. 
 For an exciton located on an acceptor site, a hole transfers from the acceptor site to a donor site.
 As a result, the mechanism is simulated used a charge transfer model. 
 Excimontec implements two options for charge transfer models, the Miller-Abrahams phonon-assisted tunneling model [[3]](#references) and a simplified Marcus model [[4]](#references) that implements a polaronic mechanism.
+
+Regardless of the model used, the driving force for this transition depends on the energies of the initial final states. For singlet excitons,
+
+[[images/mechanisms/deltaE_exd,s.png | height=23px | Singlet exciton dissociation energy change]],
+
+and for triplet excitons,
+
+[[images/mechanisms/deltaE_exd,t.png | height=23px | Triplet exciton dissociation energy change]].
+
+In both cases, [[images/mechanisms/E_ct.png | height=20px | E_CT]] is the energy of the CT state between site i and site j.
+Assuming site i is a donor site and site j is an acceptor site,
+
+[[images/mechanisms/E_ct_equation.png | height=23px | charge-transfer state energy equation]],
+
+where [[images/mechanisms/E_c.png | height=18px | E_c for d_ij]] is the electrostatic binding energy of the CT state. [[images/mechanisms/E_c,h,i.png | height=20px | E_C,h,i]] is the electrostatic potential of a hole on site i, [[images/mechanisms/E_c,e,j.png | height=20px | E_C,e,j]] is the electrostatic potential of an electron on site j, [[images/mechanisms/e.png | height=10px | e]] is the elementary charge constant, [[images/mechanisms/d_ij_vec.png | height=20px | d_ij vector]] is the charge-transfer state dipole displacement vector, and [[images/mechanisms/F_vec.png | height=15px | F vector]] is the electric field vector. Under the default settings, the CT state electrostatic binding energy is calculated,
+
+[[images/mechanisms/E_c_equation.png | height=52px | E_c for d_ij]],
+
+where [[images/mechanisms/epsilon.png | height=10px | epsilon]] is the relative dielectric constant of the material and [[images/mechanisms/epsilon_0.png | height=14px | epsilon_0]] is the vacuum permittivity constant. However, one can also enable the Gaussian polaron delocalization model [[5]](#references) to reduce the CT state binding energy. With this model enabled, 
+
+[[images/mechanisms/E_c,d.png | height=61px | E_c for d_ij]],
+
+where [[images/mechanisms/sigma_p.png | height=14px | sigma_p]] is the polaron delocalization length.
 
 ### Miller-Abrahams Model
 
@@ -69,27 +93,10 @@ The rate of singlet exciton dissociation using a Miller-Abrahams-based model is 
 
 [[images/mechanisms/R_exd_ma_s.png | height=23px | Miller-Abrahams singlet exciton dissociation rate equation]],
 
-where [[images/mechanisms/R_0,exd.png | height=20px | R_0,exd]] is the exciton dissociation rate prefactor, [[images/mechanisms/gamma_s.png | height=16px | gamma_s]] is the singlet localization parameter. In addition,
-
-[[images/mechanisms/deltaE_exd,s.png | height=23px | Singlet exciton dissociation energy change]],
-
-where [[images/mechanisms/E_ct.png | height=20px | E_CT]] is the energy of the charge-transfer state that would form between site i and site j.
-Assuming site i is a donor site and site j is an acceptor site,
-
-[[images/mechanisms/E_ct_equation.png | height=23px | charge-transfer state energy equation]],
-
-where 
-
-[[images/mechanisms/E_c.png | height=50px | E_c for d_ij]],
-
-[[images/mechanisms/E_c,h,i.png | height=20px | E_C,h,i]] is the electrostatic potential of a hole on site i, [[images/mechanisms/E_c,e,j.png | height=20px | E_C,e,j]] is the electrostatic potential of an electron on site j, [[images/mechanisms/e.png | height=10px | e]] is the elementary charge constant, [[images/mechanisms/d_ij_vec.png | height=20px | d_ij vector]] is the charge-transfer state dipole displacement vector, and [[images/mechanisms/F_vec.png | height=15px | F vector]] is the electric field vector.
+where [[images/mechanisms/R_0,exd.png | height=20px | R_0,exd]] is the exciton dissociation rate prefactor, [[images/mechanisms/gamma_s.png | height=16px | gamma_s]] is the singlet localization parameter.
 For triplet exciton dissociation,
 
 [[images/mechanisms/R_exd_ma_t.png | height=23px | Miller-Abrahams triplet exciton dissociation rate equation]],
-
-where 
-
-[[images/mechanisms/deltaE_exd,t.png | height=23px | Triplet exciton dissociation energy change]].
 
 ### Simplified Marcus Model
 
@@ -107,10 +114,10 @@ where  [[/images/mechanisms/tau_ex.png | height = 14px | tau_ex]] is the exciton
 
 Singlet excitons can be converted to triplet excitons through a process called intersystem crossing, and 
 triplet excitons can be converted to singlet excitons through reverse intersystem crossing.
-The intersystem crossing rate of a given material is dictated by a complex series of factors including spin-orbit coupling and vibrational state coupling [[5]](#references).
+The intersystem crossing rate of a given material is dictated by a complex series of factors including spin-orbit coupling and vibrational state coupling [[6]](#references).
 Here, we ignore these details a simply define the intersystem crossing rate ([[images/mechanisms/R_isc.png | height=16px | Singlet exciton intersystem crossing rate.]]) for the material in the parameter file.
 
-Typically, the triplet exciton state has a significantly lower energy due to electron exchange interactions. [[5]](#references)
+Typically, the triplet exciton state has a significantly lower energy due to electron exchange interactions. [[6]](#references)
 This energy difference is often called the singlet-triplet splitting energy ([[images/mechanisms/deltaE_st.png | height=16px | delta E_st]]) and is specified in the parameter file.
 As a result of this energy difference, there is a barrier for the reverse intersystem crossing mechanism.
 Reverse intersystem crossing can then be thermally activated and the rate can be calculated,
@@ -131,4 +138,6 @@ Reverse intersystem crossing can then be thermally activated and the rate can be
 
 4. R. A. Marcus, [J. Chem. Phys.](https://doi.org/10.1063/1.1742723) **24**, 966 (1956).
 
-5. A. Köhler and H. Bässler, [Mat. Sci. Eng. R](https://doi.org/10.1016/j.mser.2009.09.001) **66**, 71 (2009).
+5. A. G. Gagorik, J. W. Mohin, T. Kowalewski, and G. R. Hutchison, [Adv. Funct. Mater,](https://doi.org/10.1002/adfm.201402332) **25**, 1996 (2015).
+
+6. A. Köhler and H. Bässler, [Mat. Sci. Eng. R](https://doi.org/10.1016/j.mser.2009.09.001) **66**, 71 (2009).
